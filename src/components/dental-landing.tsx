@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MapPin, Menu } from 'lucide-react';
+import { ArrowUpRight, MapPin, Menu } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { Card, Container, Heading, PrimaryButton, Tag } from '@/components/dental-design';
 import logo from '@/assets/clinic-logo.png.asset.json';
@@ -35,10 +35,18 @@ function FamilyPhotograph() {
     <AccentStrokes className="sticker-strokes" />
   </div>;
 }
-function OfferCard() {
+function OfferArrow({ href, onBook }: { href: string | undefined; onBook: () => void }) {
+  const label = 'Agenda tu chequeo dental por $150';
+  const icon = <ArrowUpRight size={22} strokeWidth={1.5} aria-hidden="true" />;
+  return href
+    ? <a className="offer-arrow" href={href} aria-label={label}>{icon}</a>
+    : <button type="button" className="offer-arrow" aria-label={label} onClick={onBook}>{icon}</button>;
+}
+function OfferCard({ href, onBook }: { href: string | undefined; onBook: () => void }) {
   return <Card tone="yellow" className="offer-card" aria-labelledby="offer-heading">
     <Heading level={3} id="offer-heading">¿No tienes seguro dental?</Heading>
     <div className="offer-content"><span className="offer-price">$150</span><div className="offer-details"><p className="offer-title">Chequeo dental</p><p>Examen · Radiografías<br />Aplicación de flúor</p></div></div>
+    <OfferArrow href={href} onBook={onBook} />
   </Card>;
 }
 function CommunitiesCard() {
@@ -47,7 +55,7 @@ function CommunitiesCard() {
     <div className="community-tags">{communities.map(name => <Tag key={name} highlighted={name === 'Kensington'}>{name}</Tag>)}<span className="nearby-communities">Y comunidades cercanas.</span></div>
   </Card>;
 }
-export function DentalLanding() {
+export function DentalLanding({ offerHref }: { offerHref?: string } = {}) {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
@@ -59,7 +67,7 @@ export function DentalLanding() {
         <div className="headline-wrap"><Heading level={1} id="hero-heading">¿Cuándo fue el último chequeo dental de tu hijo?</Heading><AccentStrokes className="headline-strokes" /></div>
         <PrimaryButton className="hero-booking" onClick={onBook}>Agenda la cita de tu hijo</PrimaryButton>
       </div><FamilyPhotograph />
-    </section><div className="bento-grid"><OfferCard /><CommunitiesCard /></div></Container></main>
+    </section><div className="bento-grid"><OfferCard href={offerHref} onBook={onBook} /><CommunitiesCard /></div></Container></main>
     <Dialog open={bookingOpen} onOpenChange={setBookingOpen}><DialogContent className="booking-dialog"><DialogTitle>Reservas en línea pendientes</DialogTitle><DialogDescription>El enlace para agendar citas aún no está disponible. La integración de reservas está pendiente.</DialogDescription></DialogContent></Dialog>
   </div>;
 }

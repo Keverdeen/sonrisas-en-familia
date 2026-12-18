@@ -87,12 +87,16 @@ button:not(:disabled) { cursor: pointer; }
 .info-card { min-height: 220px; padding: var(--card-padding); border-radius: var(--card-radius); min-width: 0; }
 .card-yellow { background: var(--pastel-yellow); }
 .card-lavender { background: var(--pastel-lavender); }
-.offer-card { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-.offer-content { display: flex; align-items: center; gap: 24px; }
+.offer-card { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.offer-content { display: flex; align-items: center; gap: 24px; padding-right: 56px; }
 .offer-price { font-size: clamp(88px, 7.78vw, 112px); font-weight: 600; line-height: 1; letter-spacing: -.05em; white-space: nowrap; }
 .offer-details { border-left: 1px solid var(--divider); padding-left: 24px; min-width: 0; }
 .offer-details p { margin: 0; font-size: 18px; line-height: 1.4; }
 .offer-details .offer-title { font-size: 24px; font-weight: 600; letter-spacing: -.025em; margin-bottom: 8px; }
+.offer-arrow { position: absolute; right: var(--card-padding); bottom: var(--card-padding); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--foreground); border-radius: 50%; background: transparent; color: var(--foreground); box-shadow: none; text-decoration: none; transition: background-color 200ms, color 200ms; }
+.offer-arrow svg { transition: transform 200ms; }
+.offer-arrow:hover { background: var(--foreground); color: var(--pastel-yellow); }
+.offer-arrow:hover svg { transform: translate(2px, -2px); }
 .communities-card { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
 .community-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .location-tag { background: var(--card); padding: 8px 18px; border-radius: 100px; font-size: 16px; font-weight: 500; line-height: 1.4; max-width: 100%; }
