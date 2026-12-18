@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Landing-page architecture
+- Keep reusable visual primitives in `src/components/dental-design.tsx` and clinic presentation in `src/components/dental-landing.tsx`; share one booking action to prevent inconsistent CTA behavior.
+- Define the clinic palette, typography, and spacing as semantic CSS tokens in `src/styles.css`; use CDN asset pointers for original clinic media to keep binary files out of the repository.
