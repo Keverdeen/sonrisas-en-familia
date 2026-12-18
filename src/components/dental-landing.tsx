@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, MapPin, Menu } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { Card, Container, Heading, PrimaryButton, Tag } from '@/components/dental-design';
+import { AccentStrokes, Card, Container, Heading, PrimaryButton, Tag } from '@/components/dental-design';
+import { DentalPackageSection } from '@/components/dental-package';
 import logo from '@/assets/clinic-logo.png.asset.json';
 import family from '@/assets/family.webp.asset.json';
 
@@ -12,9 +13,6 @@ function Navigation({ mobile = false }: { mobile?: boolean }) {
   return <nav className={mobile ? 'mobile-navigation' : 'desktop-navigation'} aria-label={mobile ? 'Navegación móvil' : 'Navegación principal'}>
     {navigation.map(label => <span key={label} role="link" aria-disabled="true" title="Sección pendiente">{label}</span>)}
   </nav>;
-}
-function AccentStrokes({ className = '' }: { className?: string }) {
-  return <svg className={`accent-strokes ${className}`} width="62" height="62" viewBox="0 0 62 62" fill="none" aria-hidden="true"><path d="M10 29L20 8M28 37L46 20M37 51L57 44" stroke="currentColor" strokeWidth="7" strokeLinecap="round" /></svg>;
 }
 function Header({ onBook }: { onBook: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,7 +65,9 @@ export function DentalLanding({ offerHref }: { offerHref?: string } = {}) {
         <div className="headline-wrap"><Heading level={1} id="hero-heading">¿Cuándo fue el último chequeo dental de tu hijo?</Heading><AccentStrokes className="headline-strokes" /></div>
         <PrimaryButton className="hero-booking" onClick={onBook}>Agenda la cita de tu hijo</PrimaryButton>
       </div><FamilyPhotograph />
-    </section><div className="bento-grid"><OfferCard href={offerHref} onBook={onBook} /><CommunitiesCard /></div></Container></main>
+    </section><div className="bento-grid"><OfferCard href={offerHref} onBook={onBook} /><CommunitiesCard /></div></Container>
+      <DentalPackageSection bookingHref={offerHref} onBook={onBook} />
+    </main>
     <Dialog open={bookingOpen} onOpenChange={setBookingOpen}><DialogContent className="booking-dialog"><DialogTitle>Reservas en línea pendientes</DialogTitle><DialogDescription>El enlace para agendar citas aún no está disponible. La integración de reservas está pendiente.</DialogDescription></DialogContent></Dialog>
   </div>;
 }

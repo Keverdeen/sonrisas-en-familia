@@ -20,3 +20,6 @@ export function Heading({ level, children, className = '', id }: { level: 1 | 2 
   const Element = level === 1 ? 'h1' : level === 2 ? 'h2' : 'h3';
   return <Element className={`heading heading-${level} ${className}`} id={id}>{children}</Element>;
 }
+export function AccentStrokes({ className = '' }: { className?: string }) {
+  return <svg className={`accent-strokes ${className}`} width="62" height="62" viewBox="0 0 62 62" fill="none" aria-hidden="true"><path d="M10 29L20 8M28 37L46 20M37 51L57 44" stroke="currentColor" strokeWidth="7" strokeLinecap="round" /></svg>;
+}
