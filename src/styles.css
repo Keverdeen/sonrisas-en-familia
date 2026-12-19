@@ -293,3 +293,28 @@ button:not(:disabled) { cursor: pointer; }
   /* The logo track stays paused via its control until the visitor explicitly chooses Play. */
   *:not(.insurance-track), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+.benefits-container { --benefits-top: 120px; --benefits-bottom: 100px; --benefits-prev-bottom: 100px; --blob-width: 144px; --blob-height: 112px; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--benefits-top) - var(--benefits-prev-bottom)); padding-bottom: var(--benefits-bottom); text-align: center; }
+.benefits-heading { max-width: 850px; line-height: 1.15; text-wrap: balance; }
+@media (min-width: 768px) { .benefits-accent { white-space: nowrap; } }
+.benefits-accent { color: var(--primary); }
+.benefits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; width: 100%; max-width: 1080px; margin: 56px 0 0; padding: 0; list-style: none; }
+.benefit { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.benefit-title { margin: 20px 0 0; max-width: 300px; font-size: 22px; font-weight: 500; line-height: 1.35; overflow-wrap: break-word; text-wrap: balance; }
+.benefits-booking { margin-top: 48px; text-decoration: none; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .benefits-container { --blob-width: 128px; --blob-height: 100px; }
+  .benefits-heading { font-size: 40px; }
+  .benefits-grid { gap: 40px 28px; }
+  .benefit-icon { width: 44px; height: 44px; }
+  .benefit-title { font-size: 19px; }
+}
+@media (max-width: 767px) {
+  .benefits-container { --benefits-top: 72px; --benefits-bottom: 64px; --benefits-prev-bottom: 64px; --blob-width: 100px; --blob-height: 80px; }
+  .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 32px; }
+  .benefit-icon { width: 36px; height: 36px; }
+  .benefit-title { margin-top: 16px; font-size: 16px; line-height: 1.4; }
+  .benefits-booking { width: 100%; margin-top: 32px; }
+}
+@media (max-width: 299px) {
+  .benefits-grid { grid-template-columns: minmax(0, 1fr); }
+}
