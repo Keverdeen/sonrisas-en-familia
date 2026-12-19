@@ -15,4 +15,5 @@
 - [x] Optimize all photos and logos as local WebP files.
 - [x] Add the Privacy Policy page and its links in the footer and the appointment window.
 - [x] Add the Terms and Conditions page and its links in the footer and the appointment window.
+- [x] Add and verify the inline appointment form with independent popup and inline embeds.
 - [ ] Set the form's after-submit redirect to /thank-you in GoHighLevel — waiting for the user, once the domain is confirmed.

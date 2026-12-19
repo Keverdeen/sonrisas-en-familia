@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, cleanup } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DentalLanding } from '@/components/dental-landing';
 
 const scriptSelector = 'script[src="https://link.msgsndr.com/js/form_embed.js"]';
@@ -8,10 +8,11 @@ const formId = 'inline-zG2DlgdZbUCsXCbOMMvm';
 function showModal(this: HTMLDialogElement) { this.setAttribute('open', ''); }
 function close(this: HTMLDialogElement) { this.removeAttribute('open'); }
 beforeEach(() => {
+  vi.stubGlobal('IntersectionObserver', class { observe() {} unobserve() {} disconnect() {} });
   HTMLDialogElement.prototype.showModal = showModal;
   HTMLDialogElement.prototype.close = close;
 });
-afterEach(() => { cleanup(); for (const script of document.querySelectorAll(scriptSelector)) script.remove(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); for (const script of document.querySelectorAll(scriptSelector)) script.remove(); });
 const modal = () => {
   const dialog = document.querySelector('dialog.appointment-modal');
   if (!dialog) throw new Error('missing appointment dialog');

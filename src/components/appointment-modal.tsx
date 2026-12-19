@@ -7,7 +7,6 @@ const FORM_SCRIPT = 'https://link.msgsndr.com/js/form_embed.js';
 const FORM_ATTRIBUTES: Record<string, string> = {
   src: `https://api.leadconnectorhq.com/widget/form/${FORM_ID}`,
   style: 'width:100%;height:737px;border:none;border-radius:8px',
-  id: `inline-${FORM_ID}`,
   'data-layout': "{'id':'INLINE'}",
   'data-trigger-type': 'alwaysShow',
   'data-trigger-value': '',
@@ -17,7 +16,6 @@ const FORM_ATTRIBUTES: Record<string, string> = {
   'data-deactivation-value': '',
   'data-form-name': 'Kidz Form',
   'data-height': '737',
-  'data-layout-iframe-id': `inline-${FORM_ID}`,
   'data-form-id': FORM_ID,
   'data-cookie-consent': 'true',
   'data-cookie-consent-provider': 'auto',
@@ -25,18 +23,25 @@ const FORM_ATTRIBUTES: Record<string, string> = {
 };
 
 /**
- * Places the provider's embed exactly as supplied, once. The frame is created here rather than rendered by React so
- * it is never recreated, and the provider script, which only looks for frames when it loads, is added after it exists.
+ * Places one provider embed exactly as supplied. Each instance has its own frame ID, while the provider script and
+ * its event listeners are loaded only once. The script initializes frames present on load and listens for later ones.
  */
-function mountForm(host: HTMLElement) {
+export function mountAppointmentForm(host: HTMLElement, frameId: string) {
   if (host.querySelector('iframe')) return;
   const frame = document.createElement('iframe');
   for (const [name, value] of Object.entries(FORM_ATTRIBUTES)) frame.setAttribute(name, value);
+  frame.setAttribute('id', frameId);
+  frame.setAttribute('data-layout-iframe-id', frameId);
   host.append(frame);
   if (document.querySelector(`script[src="${FORM_SCRIPT}"]`)) return;
   const script = document.createElement('script');
   script.src = FORM_SCRIPT;
   document.body.append(script);
+}
+
+/** The same legal row below both form instances, always outside the provider's frame. */
+export function AppointmentLegalLinks() {
+  return <p className="appointment-legal"><a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Política de Privacidad</a><span aria-hidden="true"> · </span><a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a></p>;
 }
 
 /** One appointment-request dialog for the whole page; every booking button calls `open`. */
@@ -54,7 +59,7 @@ export function useAppointmentModal() {
   }, []);
 
   const open = () => {
-    if (body.current) mountForm(body.current);
+    if (body.current) mountAppointmentForm(body.current, `inline-${FORM_ID}`);
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
   };
 
@@ -63,7 +68,7 @@ export function useAppointmentModal() {
     <button type="button" className="appointment-close" aria-label="Cerrar" onClick={() => dialog.current?.close()}><X size={22} strokeWidth={1.75} aria-hidden="true" /></button>
     <div className="appointment-body">
       <div ref={body} />
-      <p className="appointment-legal"><a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Política de Privacidad</a><span aria-hidden="true"> · </span><a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a></p>
+      <AppointmentLegalLinks />
     </div>
   </dialog>;
   return { open, modal };

@@ -9,6 +9,7 @@ import { DentalCoverageSection } from '@/components/dental-coverage';
 import { DentalLocationSection } from '@/components/dental-location';
 import { DentalTeamSection } from '@/components/dental-team';
 import { DentalFinalCTASection } from '@/components/dental-final-cta';
+import { DentalInlineFormSection } from '@/components/dental-inline-form';
 import { InsuranceMarquee } from '@/components/insurance-marquee';
 import { SiteHeader } from '@/components/site-header';
 import { FooterLegalRow } from '@/components/site-footer';
@@ -63,6 +64,7 @@ export function DentalLanding() {
       <DentalLocationSection />
       <DentalTeamSection />
       <DentalFinalCTASection bookingHref={undefined} onBook={onBook} />
+      <DentalInlineFormSection />
     </main>
     <footer className="home-footer"><Container><FooterLegalRow /></Container></footer>
     {modal}

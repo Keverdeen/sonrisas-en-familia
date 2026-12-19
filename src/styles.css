@@ -483,6 +483,39 @@ button:not(:disabled) { cursor: pointer; }
 @media (max-width: 359px) {
   .final-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+.inline-booking-container { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); align-items: center; gap: 64px; padding-top: calc(var(--section-gap) - 64px); padding-bottom: 64px; }
+.inline-booking-copy { min-width: 0; }
+.inline-booking-heading-accent { display: block; color: var(--primary); }
+.inline-booking-description { max-width: 420px; margin: 24px 0 0; font-size: 18px; line-height: 1.6; }
+.inline-booking-phone { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; font-size: 26px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-decoration: none; transition: color 200ms ease-in-out; }
+.inline-booking-phone svg { flex-shrink: 0; color: var(--primary); }
+.inline-booking-phone:active { color: var(--primary); }
+@media (hover: hover) {
+  .inline-booking-phone:hover { color: var(--primary); }
+}
+.inline-booking-language { margin-top: 16px; }
+.inline-booking-form { min-width: 0; width: 100%; padding: 32px; border-radius: 32px; background: var(--card); }
+.inline-form-host { min-height: 737px; }
+.inline-form-host iframe { display: block; max-width: 100%; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .inline-booking-container { gap: 32px; }
+  .inline-booking-heading { font-size: 40px; }
+  .inline-booking-form { padding: 24px; }
+}
+@media (max-width: 959px) {
+  .inline-booking-container { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .inline-booking-description { max-width: 580px; }
+}
+@media (max-width: 767px) {
+  .inline-booking-container { padding-top: 48px; padding-bottom: 32px; }
+  .inline-booking-heading { font-size: 32px; }
+  .inline-booking-description { font-size: 16px; }
+  .inline-booking-phone { font-size: 22px; }
+  .inline-booking-form { padding: 16px; border-radius: 24px; }
+}
+@media (max-width: 359px) {
+  .inline-booking-heading { font-size: 30px; }
+}
 .appointment-modal { position: fixed; inset: 0; width: min(640px, calc(100% - 48px)); max-width: none; max-height: 90dvh; margin: auto; padding: 56px 32px 32px; border: 0; border-radius: 28px; background: var(--background); color: var(--foreground); overflow: hidden; }
 .appointment-modal[open] { display: flex; flex-direction: column; animation: appointment-in 250ms ease-out; }
 .appointment-modal::backdrop { background: oklch(from #352D28 l c h / .55); animation: appointment-fade 250ms ease-out; }
