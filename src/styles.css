@@ -381,3 +381,31 @@ button:not(:disabled) { cursor: pointer; }
 @media (min-width: 960px) and (max-width: 1099px) {
   .place-text { font-size: 18px; }
 }
+.team-container { --team-top: 120px; --team-bottom: 100px; --team-prev-bottom: 100px; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--team-top) - var(--team-prev-bottom)); padding-bottom: var(--team-bottom); text-align: center; }
+.team-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); grid-template-areas: "first copy second"; align-items: center; gap: 32px; width: 100%; max-width: 1120px; margin-top: 56px; }
+.team-copy { grid-area: copy; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.team-sparkle { flex-shrink: 0; color: var(--pastel-yellow); }
+.team-title { margin: 24px 0 0; font-size: 26px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.team-text { margin: 20px 0 0; max-width: 440px; font-size: 18px; line-height: 1.6; }
+.team-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; }
+.team-photo-first { grid-area: first; object-position: 40% 50%; }
+.team-photo-second { grid-area: second; object-position: 50% 50%; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .team-grid { gap: 20px; }
+  .team-title { font-size: 22px; }
+  .team-text { font-size: 16px; }
+}
+@media (max-width: 767px) {
+  .team-container { --team-top: 72px; --team-bottom: 64px; --team-prev-bottom: 64px; }
+  .team-heading .package-highlight { border-radius: 28px; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "copy copy" "first second"; gap: 28px 12px; margin-top: 28px; }
+  .team-title { margin-top: 16px; font-size: 22px; }
+  .team-text { margin-top: 16px; font-size: 16px; }
+  .team-photo { aspect-ratio: 3 / 4; border-radius: 20px; }
+}
+@media (max-width: 767px) {
+  .team-heading .package-highlight { max-width: 10em; padding: 6px 16px; text-wrap: balance; }
+}
+@media (max-width: 359px) {
+  .team-heading { font-size: 28px; }
+}
