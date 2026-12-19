@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Armchair, ClockPlus, HeartPulse, MessagesSquare, ShieldCheck, Stethoscope } from 'lucide-react';
 import { BookingAction, Container, Heading } from '@/components/dental-design';
 
-const icon = { className: 'benefit-icon', size: 48, strokeWidth: 1.8, 'aria-hidden': true } as const;
+const icon = { className: 'benefit-icon', size: 48, strokeWidth: 1.75, 'aria-hidden': true } as const;
 const benefits: { tone: 'blue' | 'yellow' | 'lavender'; icon: ReactNode; title: string }[] = [
   { tone: 'blue', icon: <Armchair {...icon} />, title: 'Un consultorio diseñado especialmente para niños' },
   { tone: 'yellow', icon: <Stethoscope {...icon} />, title: 'Dentistas con experiencia en atención infantil' },
@@ -14,8 +14,8 @@ const benefits: { tone: 'blue' | 'yellow' | 'lavender'; icon: ReactNode; title: 
 
 /** Section 4: six independent clinic benefits (no connecting line, no descriptions) and one shared booking CTA. */
 export function DentalBenefitsSection({ bookingHref, onBook }: { bookingHref: string | undefined; onBook: () => void }) {
-  return <section className="benefits-section" aria-labelledby="benefits-heading"><Container className="benefits-container">
-    <Heading level={2} id="benefits-heading" className="benefits-heading">¿Qué puedes esperar de <span className="benefits-accent">nuestro consultorio?</span></Heading>
+  return <section className="benefits-section" aria-labelledby="nuestro-consultorio"><Container className="benefits-container">
+    <Heading level={2} id="nuestro-consultorio" className="benefits-heading">¿Qué puedes esperar de <span className="benefits-accent">nuestro consultorio?</span></Heading>
     <ul className="benefits-grid">
       {benefits.map(item => <li key={item.title} className="benefit">
         <div className={`inclusion-blob blob-${item.tone}`}>{item.icon}</div>

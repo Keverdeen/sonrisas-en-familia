@@ -10,5 +10,6 @@
 - [x] Add the Kensington location section with the original collage.
 - [x] Add the third-location section with the two clinic photographs.
 - [x] Add and verify the final booking section with clinic contact details.
+- [x] Apply and verify the global refinements (hover states, spacing, navigation, consistency).
 - [ ] Connect the real coverage-check destination — waiting for the clinic's link.
 - [ ] Connect real booking destination — waiting for the clinic's booking link.

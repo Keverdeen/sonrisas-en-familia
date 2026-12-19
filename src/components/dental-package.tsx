@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Calendar, ShieldCheck } from 'lucide-react';
 import { AccentStrokes, Container, Heading, PrimaryButton } from '@/components/dental-design';
 
-const iconStroke = 1.6;
+const iconStroke = 1.75;
 function ToothIcon() {
   return <svg className="inclusion-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={iconStroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 5.4C10.6 4.4 9.2 4 7.9 4 5.6 4 4 5.8 4 8.2c0 2 .8 3.4 1.3 5.3.5 2 .5 6.5 2.3 6.5 1.6 0 1.6-2.5 2.1-4.1.3-1 .9-1.8 2.3-1.8s2 .8 2.3 1.8c.5 1.6.5 4.1 2.1 4.1 1.8 0 1.8-4.5 2.3-6.5.5-1.9 1.3-3.3 1.3-5.3C20 5.8 18.4 4 16.1 4c-1.3 0-2.7.4-4.1 1.4Z" />
@@ -23,8 +23,8 @@ function PackageBooking({ href, onBook }: { href: string | undefined; onBook: ()
 }
 
 export function DentalPackageSection({ bookingHref, onBook }: { bookingHref: string | undefined; onBook: () => void }) {
-  return <section className="package-section" aria-labelledby="package-heading"><Container className="package-container">
-    <Heading level={2} id="package-heading" className="package-heading">
+  return <section className="package-section" aria-labelledby="chequeo-dental"><Container className="package-container">
+    <Heading level={2} id="chequeo-dental" className="package-heading">
       <span className="package-heading-line">¿No tienes seguro dental?</span>
       <span className="package-highlight-wrap"><span className="package-highlight">¡No hay problema!</span><AccentStrokes className="package-strokes" /></span>
     </Heading>

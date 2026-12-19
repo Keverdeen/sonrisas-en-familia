@@ -11,15 +11,15 @@ function CoverageAction({ href, onVerify }: { href: string | undefined; onVerify
 
 /** Section 5: insurance coverage and the $150 package for patients without insurance. */
 export function DentalCoverageSection({ coverageHref, onVerify }: { coverageHref: string | undefined; onVerify: () => void }) {
-  return <section className="coverage-section" aria-labelledby="coverage-heading"><Container className="coverage-container">
-    <Heading level={2} id="coverage-heading" className="package-heading coverage-heading">
+  return <section className="coverage-section" aria-labelledby="seguros-dentales"><Container className="coverage-container">
+    <Heading level={2} id="seguros-dentales" className="package-heading coverage-heading">
       <span className="package-heading-line">Descubre qué cubre</span>
       <span className="package-highlight-wrap"><span className="package-highlight">tu seguro dental</span><AccentStrokes className="package-strokes" /></span>
     </Heading>
     <p className="coverage-intro">Muchos padres no saben que las visitas dentales preventivas de sus hijos pueden estar cubiertas por su seguro.</p>
     <div className="coverage-grid">
       <Card tone="blue" className="coverage-card">
-        <ShieldCheck className="coverage-icon" size={40} strokeWidth={1.8} aria-hidden="true" />
+        <ShieldCheck className="coverage-icon" size={40} strokeWidth={1.75} aria-hidden="true" />
         <p className="coverage-text">Aceptamos los principales planes de seguro dental y podemos ayudarte a verificar tu cobertura antes de la cita.</p>
       </Card>
       <Card tone="yellow" className="coverage-card" aria-labelledby="uninsured-heading">

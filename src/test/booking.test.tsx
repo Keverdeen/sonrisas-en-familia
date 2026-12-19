@@ -25,20 +25,21 @@ describe('Pending booking action', () => {
     expect(screen.getByRole('dialog')).not.toHaveTextContent('reservas');
   });
   it('coverage check uses its own configured URL, independent of booking', () => {
-    render(<DentalLanding coverageHref="https://coverage.example.test/verificar" />);
+    render(<DentalLanding destinations={{ coverage: "https://coverage.example.test/verificar" }} />);
     expect(screen.getByRole('link', { name: 'Verifica tu cobertura dental' })).toHaveAttribute('href', 'https://coverage.example.test/verificar');
     expect(screen.getAllByRole('button', { name: 'Agenda tu chequeo dental por $150' })).toHaveLength(2);
   });
-  it('uses a configured offer URL without changing the primary booking buttons', () => {
-    render(<DentalLanding offerHref="https://booking.example.test/chequeo" />);
-    const links = screen.getAllByRole('link', { name: 'Agenda tu chequeo dental por $150' });
-    expect(links).toHaveLength(2);
-    for (const link of links) expect(link).toHaveAttribute('href', 'https://booking.example.test/chequeo');
-    expect(screen.getByRole('link', { name: 'Agenda el chequeo dental de tu hijo' })).toHaveAttribute('href', 'https://booking.example.test/chequeo');
-    expect(screen.getByRole('link', { name: 'Agenda una cita para tu hijo' })).toHaveAttribute('href', 'https://booking.example.test/chequeo');
-    expect(screen.getByRole('link', { name: 'Agenda una cita hoy' })).toHaveAttribute('href', 'https://booking.example.test/chequeo');
-    expect(screen.getByRole('button', { name: 'Verifica tu cobertura dental' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Agenda la cita' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Agenda la cita de tu hijo' })).toBeInTheDocument();
+  it('gives each button its own destination and never copies one link to the others', () => {
+    render(<DentalLanding destinations={{ offerCard: 'https://booking.example.test/tarjeta', finalCta: 'https://booking.example.test/final' }} />);
+    expect(screen.getByRole('link', { name: 'Agenda tu chequeo dental por $150' })).toHaveAttribute('href', 'https://booking.example.test/tarjeta');
+    expect(screen.getByRole('link', { name: 'Agenda una cita hoy' })).toHaveAttribute('href', 'https://booking.example.test/final');
+    expect(screen.getAllByRole('button', { name: 'Agenda tu chequeo dental por $150' })).toHaveLength(1);
+    for (const label of ['Agenda la cita', 'Agenda la cita de tu hijo', 'Agenda el chequeo dental de tu hijo', 'Agenda una cita para tu hijo', 'Verifica tu cobertura dental']) {
+      expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
+    }
+  });
+  it('ships with no destination configured, so no button links anywhere yet', () => {
+    render(<DentalLanding />);
+    expect(screen.queryByRole('link', { name: /Agenda|Verifica/ })).not.toBeInTheDocument();
   });
 });
