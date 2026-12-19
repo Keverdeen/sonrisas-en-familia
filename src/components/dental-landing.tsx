@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin, Menu } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { AccentStrokes, Card, Container, Heading, PrimaryButton, Tag } from '@/components/dental-design';
 import { DentalPackageSection } from '@/components/dental-package';
+import { DentalPreventionSection } from '@/components/dental-prevention';
 import logo from '@/assets/clinic-logo.png.asset.json';
 import family from '@/assets/family.webp.asset.json';
 
@@ -67,6 +68,7 @@ export function DentalLanding({ offerHref }: { offerHref?: string } = {}) {
       </div><FamilyPhotograph />
     </section><div className="bento-grid"><OfferCard href={offerHref} onBook={onBook} /><CommunitiesCard /></div></Container>
       <DentalPackageSection bookingHref={offerHref} onBook={onBook} />
+      <DentalPreventionSection bookingHref={offerHref} onBook={onBook} />
     </main>
     <Dialog open={bookingOpen} onOpenChange={setBookingOpen}><DialogContent className="booking-dialog"><DialogTitle>Reservas en línea pendientes</DialogTitle><DialogDescription>El enlace para agendar citas aún no está disponible. La integración de reservas está pendiente.</DialogDescription></DialogContent></Dialog>
   </div>;

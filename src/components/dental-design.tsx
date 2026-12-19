@@ -23,3 +23,9 @@ export function Heading({ level, children, className = '', id }: { level: 1 | 2 
 export function AccentStrokes({ className = '' }: { className?: string }) {
   return <svg className={`accent-strokes ${className}`} width="62" height="62" viewBox="0 0 62 62" fill="none" aria-hidden="true"><path d="M10 29L20 8M28 37L46 20M37 51L57 44" stroke="currentColor" strokeWidth="7" strokeLinecap="round" /></svg>;
 }
+/** A primary booking CTA: a link once a destination is configured, otherwise the shared pending action. */
+export function BookingAction({ href, onBook, className = '', children }: { href: string | undefined; onBook: () => void; className?: string; children: ReactNode }) {
+  return href
+    ? <a className={`button-primary ${className}`} href={href}>{children}</a>
+    : <PrimaryButton className={className} onClick={onBook}>{children}</PrimaryButton>;
+}

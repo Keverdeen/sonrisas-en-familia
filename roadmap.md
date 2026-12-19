@@ -3,4 +3,5 @@
 - [x] Add the original clinic logo and optimized family photograph.
 - [x] Create and check the header, hero, and two Bento cards on desktop and mobile.
 - [x] Check shared pending booking action and mobile menu.
+- [x] Add the $150 package section and the prevention section with the clinic photo.
 - [ ] Connect real booking destination — waiting for the clinic's booking link.
