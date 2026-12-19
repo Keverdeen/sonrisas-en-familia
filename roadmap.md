@@ -7,5 +7,6 @@
 - [x] Add and verify the original transparent insurance logos and accessible scrolling strip.
 - [x] Add the six-benefit section below the prevention section.
 - [x] Add the insurance coverage section below the six benefits.
+- [x] Add the Kensington location section with the original collage.
 - [ ] Connect the real coverage-check destination — waiting for the clinic's link.
 - [ ] Connect real booking destination — waiting for the clinic's booking link.
