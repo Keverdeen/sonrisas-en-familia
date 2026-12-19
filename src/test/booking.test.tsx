@@ -1,45 +1,68 @@
 import { fireEvent, render, screen, cleanup } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { DentalLanding } from '@/components/dental-landing';
-afterEach(cleanup);
-describe('Pending booking action', () => {
-  it.each(['Agenda la cita', 'Agenda la cita de tu hijo', 'Agenda el chequeo dental de tu hijo', 'Agenda una cita para tu hijo', 'Agenda una cita hoy'])('%s shows the shared pending notice instead of claiming an appointment', (label) => {
+
+const scriptSelector = 'script[src="https://link.msgsndr.com/js/form_embed.js"]';
+const formId = 'inline-zG2DlgdZbUCsXCbOMMvm';
+// jsdom has no modal dialogs: mirror the browser by toggling the open attribute.
+function showModal(this: HTMLDialogElement) { this.setAttribute('open', ''); }
+function close(this: HTMLDialogElement) { this.removeAttribute('open'); }
+beforeEach(() => {
+  HTMLDialogElement.prototype.showModal = showModal;
+  HTMLDialogElement.prototype.close = close;
+});
+afterEach(() => { cleanup(); for (const script of document.querySelectorAll(scriptSelector)) script.remove(); });
+const modal = () => {
+  const dialog = document.querySelector('dialog.appointment-modal');
+  if (!dialog) throw new Error('missing appointment dialog');
+  return dialog;
+};
+
+describe('Appointment request form', () => {
+  it('stays closed and loads nothing from the form provider until a visitor asks for it', () => {
     render(<DentalLanding />);
-    fireEvent.click(screen.getByRole('button', { name: label }));
-    expect(screen.getByRole('dialog')).toHaveTextContent('Reservas en línea pendientes');
-    expect(screen.getByRole('dialog')).toHaveTextContent('La integración de reservas está pendiente.');
+    expect(modal()).not.toHaveAttribute('open');
+    expect(document.getElementById(formId)).toBeNull();
+    expect(document.querySelector(scriptSelector)).toBeNull();
   });
-  it.each([0, 1])('$150 checkup action %i shows the shared pending notice while no destination exists', (index) => {
+  it.each(['Agenda la cita', 'Agenda la cita de tu hijo', 'Agenda el chequeo dental de tu hijo', 'Agenda una cita para tu hijo', 'Verifica tu cobertura dental', 'Agenda una cita hoy'])('%s opens the appointment form without leaving the page', (label) => {
+    render(<DentalLanding />);
+    const button = screen.getByText(label, { selector: 'button' });
+    fireEvent.click(button);
+    expect(modal()).toHaveAttribute('open');
+    expect(document.getElementById(formId)).toHaveAttribute('src', 'https://api.leadconnectorhq.com/widget/form/zG2DlgdZbUCsXCbOMMvm');
+  });
+  it.each([0, 1])('$150 checkup action %i (card arrow and section button) opens the same form', (index) => {
     render(<DentalLanding />);
     const actions = screen.getAllByRole('button', { name: 'Agenda tu chequeo dental por $150' });
     expect(actions).toHaveLength(2);
     const action = actions[index];
     if (!action) throw new Error('missing $150 action');
     fireEvent.click(action);
-    expect(screen.getByRole('dialog')).toHaveTextContent('La integración de reservas está pendiente.');
+    expect(modal()).toHaveAttribute('open');
   });
-  it('coverage check shows its own pending notice, not the booking one', () => {
+  it('keeps one form and one provider script however many times it is opened', () => {
     render(<DentalLanding />);
-    fireEvent.click(screen.getByRole('button', { name: 'Verifica tu cobertura dental' }));
-    expect(screen.getByRole('dialog')).toHaveTextContent('Verificación de cobertura pendiente');
-    expect(screen.getByRole('dialog')).not.toHaveTextContent('reservas');
+    fireEvent.click(screen.getByText('Agenda la cita de tu hijo', { selector: 'button' }));
+    const form = document.getElementById(formId);
+    fireEvent.click(screen.getByLabelText('Cerrar'));
+    expect(modal()).not.toHaveAttribute('open');
+    fireEvent.click(screen.getByText('Agenda una cita hoy', { selector: 'button' }));
+    expect(modal()).toHaveAttribute('open');
+    expect(document.querySelectorAll('iframe')).toHaveLength(1);
+    expect(document.getElementById(formId)).toBe(form);
+    expect(document.querySelectorAll(scriptSelector)).toHaveLength(1);
   });
-  it('coverage check uses its own configured URL, independent of booking', () => {
-    render(<DentalLanding destinations={{ coverage: "https://coverage.example.test/verificar" }} />);
-    expect(screen.getByRole('link', { name: 'Verifica tu cobertura dental' })).toHaveAttribute('href', 'https://coverage.example.test/verificar');
-    expect(screen.getAllByRole('button', { name: 'Agenda tu chequeo dental por $150' })).toHaveLength(2);
-  });
-  it('gives each button its own destination and never copies one link to the others', () => {
-    render(<DentalLanding destinations={{ offerCard: 'https://booking.example.test/tarjeta', finalCta: 'https://booking.example.test/final' }} />);
-    expect(screen.getByRole('link', { name: 'Agenda tu chequeo dental por $150' })).toHaveAttribute('href', 'https://booking.example.test/tarjeta');
-    expect(screen.getByRole('link', { name: 'Agenda una cita hoy' })).toHaveAttribute('href', 'https://booking.example.test/final');
-    expect(screen.getAllByRole('button', { name: 'Agenda tu chequeo dental por $150' })).toHaveLength(1);
-    for (const label of ['Agenda la cita', 'Agenda la cita de tu hijo', 'Agenda el chequeo dental de tu hijo', 'Agenda una cita para tu hijo', 'Verifica tu cobertura dental']) {
-      expect(screen.getByRole('button', { name: label })).toBeInTheDocument();
-    }
-  });
-  it('ships with no destination configured, so no button links anywhere yet', () => {
+  it('keeps every original attribute of the provider form', () => {
     render(<DentalLanding />);
-    expect(screen.queryByRole('link', { name: /Agenda|Verifica/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText('Agenda una cita hoy', { selector: 'button' }));
+    const form = document.getElementById(formId);
+    const expected: Record<string, string> = {
+      'data-layout': "{'id':'INLINE'}", 'data-trigger-type': 'alwaysShow', 'data-trigger-value': '', 'data-activation-type': 'alwaysActivated', 'data-activation-value': '',
+      'data-deactivation-type': 'neverDeactivate', 'data-deactivation-value': '', 'data-form-name': 'Kidz Form', 'data-height': '737', 'data-layout-iframe-id': formId,
+      'data-form-id': 'zG2DlgdZbUCsXCbOMMvm', 'data-cookie-consent': 'true', 'data-cookie-consent-provider': 'auto', title: 'Kidz Form',
+    };
+    for (const [name, value] of Object.entries(expected)) expect(form).toHaveAttribute(name, value);
+    expect(form).not.toHaveAttribute('sandbox');
   });
 });

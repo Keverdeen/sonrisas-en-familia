@@ -11,5 +11,5 @@
 - [x] Add the third-location section with the two clinic photographs.
 - [x] Add and verify the final booking section with clinic contact details.
 - [x] Apply and verify the global refinements (hover states, spacing, navigation, consistency).
-- [ ] Connect the real coverage-check destination — waiting for the clinic's link.
-- [ ] Connect real booking destination — waiting for the clinic's booking link.
+- [x] Add the appointment form window and the thank-you page, and check both.
+- [ ] Set the form's after-submit redirect to /thank-you in GoHighLevel — waiting for the user, once the domain is confirmed.

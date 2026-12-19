@@ -480,3 +480,52 @@ button:not(:disabled) { cursor: pointer; }
 @media (max-width: 359px) {
   .final-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+.appointment-modal { position: fixed; inset: 0; width: min(640px, calc(100% - 48px)); max-width: none; max-height: 90dvh; margin: auto; padding: 56px 32px 32px; border: 0; border-radius: 28px; background: var(--background); color: var(--foreground); overflow: hidden; }
+.appointment-modal[open] { display: flex; flex-direction: column; animation: appointment-in 250ms ease-out; }
+.appointment-modal::backdrop { background: oklch(from #352D28 l c h / .55); animation: appointment-fade 250ms ease-out; }
+.appointment-body { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+.appointment-body iframe { display: block; max-width: 100%; }
+.appointment-close { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--foreground); transition: background-color 200ms ease-in-out; }
+.appointment-close:active { background: var(--pastel-blue); }
+.appointment-close:focus-visible { outline-offset: 2px; }
+@media (hover: hover) {
+  .appointment-close:hover { background: var(--pastel-blue); }
+}
+html:has(.appointment-modal[open]) { overflow: hidden; }
+@keyframes appointment-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes appointment-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .appointment-modal::backdrop { animation: none; }
+}
+.thanks-page { display: flex; flex-direction: column; min-height: 100dvh; }
+.thanks-page main { flex: 1; }
+.thanks-header { justify-content: center; }
+.thanks-container { display: flex; flex-direction: column; align-items: center; padding-top: 72px; padding-bottom: 96px; text-align: center; }
+.thanks-icon { --blob-width: 88px; --blob-height: 80px; color: var(--primary); }
+.thanks-heading { margin-top: 32px; font-size: 48px; line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; }
+.thanks-highlight { margin: 20px 0 0; border-radius: 28px; font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.thanks-description { max-width: 580px; margin: 28px 0 0; font-size: 18px; line-height: 1.6; }
+.thanks-card { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; max-width: 420px; min-height: 0; margin-top: 40px; padding: 32px; }
+.thanks-card-heading { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.thanks-phone { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-decoration: none; transition: color 200ms ease-in-out; }
+.thanks-phone:active { color: var(--primary); }
+@media (hover: hover) {
+  .thanks-phone:hover { color: var(--primary); }
+}
+.thanks-spanish { margin: 0; font-size: 16px; font-weight: 500; }
+.thanks-home { margin-top: 40px; }
+.thanks-footer { padding-block: 32px; text-align: center; font-size: 16px; line-height: 1.5; }
+.thanks-footer p { margin: 0; }
+.thanks-footer-name { font-weight: 600; }
+@media (max-width: 767px) {
+  .appointment-modal { width: calc(100% - 24px); max-height: 94dvh; padding: 52px 16px 16px; border-radius: 20px; }
+  .appointment-close { top: 6px; right: 6px; }
+  .thanks-container { padding-top: 40px; padding-bottom: 64px; }
+  .thanks-heading { margin-top: 24px; font-size: 32px; }
+  .thanks-highlight { padding: 8px 18px; font-size: 20px; }
+  .thanks-description { margin-top: 24px; font-size: 16px; }
+  .thanks-card { margin-top: 32px; padding: 24px; }
+  .thanks-phone { font-size: 24px; }
+  .thanks-home { width: 100%; margin-top: 32px; }
+  .thanks-footer { font-size: 14px; }
+}

@@ -49,3 +49,4 @@ Common findings:
 ## Landing-page architecture
 - Keep reusable visual primitives in `src/components/dental-design.tsx` and clinic presentation in `src/components/dental-landing.tsx`; share one booking action to prevent inconsistent CTA behavior.
 - Define the clinic palette, typography, and spacing as semantic CSS tokens in `src/styles.css`; use CDN asset pointers for original clinic media to keep binary files out of the repository.
+- Appointment requests use the clinic's GoHighLevel embed in one native `<dialog>` (`src/components/appointment-modal.tsx`): the iframe is created imperatively on first open with the provider's exact attributes and stays in place, and the provider script is appended once afterwards, because that script only initializes frames present when it loads.
