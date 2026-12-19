@@ -1,6 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { AccentStrokes, Card, Container, Heading, Tag } from '@/components/dental-design';
-import collage from '@/assets/kensington-location.webp.asset.json';
+import { locationCollage } from '@/assets/images';
 
 const landmarks = ['Target', 'Westfield Wheaton Mall', 'Giant'];
 
@@ -17,7 +17,7 @@ export function DentalLocationSection() {
         <p className="place-text">Nuestro nuevo consultorio dental está ubicado cerca de Target, Westfield Wheaton Mall y Giant.</p>
         <div className="place-tags">{landmarks.map(name => <Tag key={name}>{name}</Tag>)}</div>
       </Card>
-      <img className="place-collage" src={collage.url} alt="Collage de la ubicación del consultorio en Kensington, cerca de Westfield Wheaton, Giant y Target." width="1254" height="1254" loading="lazy" decoding="async" />
+      <img className="place-collage" src={locationCollage.src} srcSet={locationCollage.srcSet} sizes="(min-width: 1200px) 548px, (min-width: 960px) 46vw, (min-width: 768px) 640px, calc(100vw - 40px)" alt="Collage de la ubicación del consultorio en Kensington, cerca de Westfield Wheaton, Giant y Target." width={locationCollage.width} height={locationCollage.height} loading="lazy" decoding="async" />
       <Card tone="yellow" className="place-card place-card-space">
         <p className="place-text">Diseñamos este espacio especialmente pensando en los niños, para que cada visita al dentista sea más cómoda y agradable tanto para ellos como para sus padres.</p>
       </Card>

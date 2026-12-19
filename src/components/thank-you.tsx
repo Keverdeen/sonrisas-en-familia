@@ -1,13 +1,13 @@
 import { Link } from '@tanstack/react-router';
 import { Check } from 'lucide-react';
 import { Card, Container, Heading } from '@/components/dental-design';
-import logo from '@/assets/clinic-logo.png.asset.json';
+import { clinicLogo } from '@/assets/images';
 
 /** Destination after GoHighLevel confirms a submitted request. It acknowledges the request only; the clinic still confirms the time. */
 export function ThankYouPage() {
   return <div className="thanks-page">
     <header className="site-header"><Container><div className="header-row thanks-header">
-      <Link className="clinic-logo" to="/" aria-label="KIDZ & Family Dental Center — Inicio"><img src={logo.url} alt="KIDZ & Family Dental Center" width="826" height="240" /></Link>
+      <Link className="clinic-logo" to="/" aria-label="KIDZ & Family Dental Center — Inicio"><img src={clinicLogo.src} srcSet={clinicLogo.srcSet} sizes="228px" alt="KIDZ & Family Dental Center" width={clinicLogo.width} height={clinicLogo.height} decoding="async" /></Link>
     </div></Container></header>
     <main><Container className="thanks-container">
       <div className="inclusion-blob blob-blue thanks-icon"><Check size={40} strokeWidth={1.75} aria-hidden="true" /></div>

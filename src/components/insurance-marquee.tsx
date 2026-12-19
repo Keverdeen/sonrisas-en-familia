@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { insuranceLogoFiles } from '@/assets/images';
 
 const insuranceLogos = [
-  { name: 'Maryland Medicaid Program', file: 'maryland-medicaid', width: 871, height: 217 },
-  { name: 'Aetna', file: 'aetna', width: 897, height: 173 },
-  { name: 'CareFirst BlueCross BlueShield', file: 'carefirst', width: 1001, height: 252 },
-  { name: 'Cigna Healthcare', file: 'cigna', width: 1034, height: 536 },
-  { name: 'Delta Dental', file: 'delta-dental', width: 636, height: 78 },
-  { name: 'MetLife', file: 'metlife', width: 621, height: 142 },
-  { name: 'UnitedHealthcare', file: 'unitedhealthcare', width: 505, height: 156 },
-  { name: 'United Concordia Dental', file: 'united-concordia', width: 1280, height: 274 },
+  { name: 'Maryland Medicaid Program', id: 'maryland-medicaid', src: insuranceLogoFiles.marylandMedicaid, width: 440, height: 110 },
+  { name: 'Aetna', id: 'aetna', src: insuranceLogoFiles.aetna, width: 440, height: 85 },
+  { name: 'CareFirst BlueCross BlueShield', id: 'carefirst', src: insuranceLogoFiles.carefirst, width: 440, height: 111 },
+  { name: 'Cigna Healthcare', id: 'cigna', src: insuranceLogoFiles.cigna, width: 255, height: 132 },
+  { name: 'Delta Dental', id: 'delta-dental', src: insuranceLogoFiles.deltaDental, width: 440, height: 54 },
+  { name: 'MetLife', id: 'metlife', src: insuranceLogoFiles.metlife, width: 440, height: 101 },
+  { name: 'UnitedHealthcare', id: 'unitedhealthcare', src: insuranceLogoFiles.unitedHealthcare, width: 427, height: 132 },
+  { name: 'United Concordia Dental', id: 'united-concordia', src: insuranceLogoFiles.unitedConcordia, width: 440, height: 94 },
 ];
 
 function LogoGroup({ duplicate = false }: { duplicate?: boolean }) {
   return <ul className="insurance-group" aria-hidden={duplicate ? true : undefined}>
-    {insuranceLogos.map(logo => <li key={logo.file}>
-      <img src={`/insurance/${logo.file}.png`} alt={duplicate ? '' : logo.name} width={logo.width} height={logo.height} loading="lazy" />
+    {insuranceLogos.map(logo => <li key={logo.id}>
+      <img src={logo.src} alt={duplicate ? '' : logo.name} width={logo.width} height={logo.height} loading="lazy" decoding="async" />
     </li>)}
   </ul>;
 }

@@ -10,8 +10,7 @@ import { DentalLocationSection } from '@/components/dental-location';
 import { DentalTeamSection } from '@/components/dental-team';
 import { DentalFinalCTASection } from '@/components/dental-final-cta';
 import { InsuranceMarquee } from '@/components/insurance-marquee';
-import logo from '@/assets/clinic-logo.png.asset.json';
-import family from '@/assets/family.webp.asset.json';
+import { clinicLogo, familyPhoto } from '@/assets/images';
 
 const navigation = [
   { label: 'Chequeo dental', href: '#chequeo-dental' },
@@ -30,7 +29,7 @@ function Header({ href, onBook }: { href: string | undefined; onBook: () => void
   const [menuOpen, setMenuOpen] = useState(false);
   return <header className="site-header"><Container>
     <div className="header-row">
-      <a className="clinic-logo" href="#inicio" aria-label="KIDZ & Family Dental Center — Inicio"><img src={logo.url} alt="KIDZ & Family Dental Center" width="826" height="240" /></a>
+      <a className="clinic-logo" href="#inicio" aria-label="KIDZ & Family Dental Center — Inicio"><img src={clinicLogo.src} srcSet={clinicLogo.srcSet} sizes="228px" alt="KIDZ & Family Dental Center" width={clinicLogo.width} height={clinicLogo.height} decoding="async" /></a>
       <Navigation />
       <BookingAction className="header-booking" href={href} onBook={onBook}>Agenda la cita</BookingAction>
       <button className="menu-toggle" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}><Menu size={28} strokeWidth={2} aria-hidden="true" /></button>
@@ -40,7 +39,7 @@ function Header({ href, onBook }: { href: string | undefined; onBook: () => void
 }
 function FamilyPhotograph() {
   return <div className="family-photo">
-    <img src={family.url} alt="Una familia sonríe con sus hijos en KIDZ & Family Dental Center." width="1149" height="1369" fetchPriority="high" />
+    <img src={familyPhoto.src} srcSet={familyPhoto.srcSet} sizes="(min-width: 1440px) 740px, (min-width: 960px) 52vw, (min-width: 768px) calc(100vw - 64px), calc(100vw - 40px)" alt="Una familia sonríe con sus hijos en KIDZ & Family Dental Center." width={familyPhoto.width} height={familyPhoto.height} loading="eager" fetchPriority="high" decoding="async" />
     <div className="spanish-sticker"><span>¡Hablamos<br />español!</span></div>
     <AccentStrokes className="sticker-strokes" />
   </div>;
