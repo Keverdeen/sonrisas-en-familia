@@ -24,4 +24,9 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/privacy-policy").at(-1)?.routeId).toBe("/privacy-policy");
   });
+  it("serves the terms and conditions at /terms-and-conditions", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/terms-and-conditions").at(-1)?.routeId).toBe("/terms-and-conditions");
+  });
 });

@@ -14,4 +14,5 @@
 - [x] Add the appointment form window and the thank-you page, and check both.
 - [x] Optimize all photos and logos as local WebP files.
 - [x] Add the Privacy Policy page and its links in the footer and the appointment window.
+- [x] Add the Terms and Conditions page and its links in the footer and the appointment window.
 - [ ] Set the form's after-submit redirect to /thank-you in GoHighLevel — waiting for the user, once the domain is confirmed.

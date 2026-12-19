@@ -63,7 +63,7 @@ export function useAppointmentModal() {
     <button type="button" className="appointment-close" aria-label="Cerrar" onClick={() => dialog.current?.close()}><X size={22} strokeWidth={1.75} aria-hidden="true" /></button>
     <div className="appointment-body">
       <div ref={body} />
-      <p className="appointment-privacy">Consulta nuestra <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.</p>
+      <p className="appointment-legal"><a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Política de Privacidad</a><span aria-hidden="true"> · </span><a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer">Términos y Condiciones</a></p>
     </div>
   </dialog>;
   return { open, modal };
