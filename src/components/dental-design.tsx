@@ -10,7 +10,7 @@ export function SecondaryButton({ children, className = '', ...props }: ButtonHT
 export function Container({ className = '', ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={`page-container ${className}`} {...props} />;
 }
-export function Card({ tone, children, className = '', ...props }: HTMLAttributes<HTMLElement> & { tone: 'yellow' | 'lavender'; children: ReactNode }) {
+export function Card({ tone, children, className = '', ...props }: HTMLAttributes<HTMLElement> & { tone: 'yellow' | 'lavender' | 'blue'; children: ReactNode }) {
   return <article className={`info-card card-${tone} ${className}`} {...props}>{children}</article>;
 }
 export function Tag({ children, highlighted = false }: { children: ReactNode; highlighted?: boolean }) {

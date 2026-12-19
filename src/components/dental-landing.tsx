@@ -5,6 +5,7 @@ import { AccentStrokes, Card, Container, Heading, PrimaryButton, Tag } from '@/c
 import { DentalPackageSection } from '@/components/dental-package';
 import { DentalPreventionSection } from '@/components/dental-prevention';
 import { DentalBenefitsSection } from '@/components/dental-benefits';
+import { DentalCoverageSection } from '@/components/dental-coverage';
 import { InsuranceMarquee } from '@/components/insurance-marquee';
 import logo from '@/assets/clinic-logo.png.asset.json';
 import family from '@/assets/family.webp.asset.json';
@@ -56,11 +57,17 @@ function CommunitiesCard() {
     <div className="community-tags">{communities.map(name => <Tag key={name} highlighted={name === 'Kensington'}>{name}</Tag>)}<span className="nearby-communities">Y comunidades cercanas.</span></div>
   </Card>;
 }
-export function DentalLanding({ offerHref }: { offerHref?: string } = {}) {
-  const [bookingOpen, setBookingOpen] = useState(false);
+const notices = {
+  booking: { title: 'Reservas en línea pendientes', description: 'El enlace para agendar citas aún no está disponible. La integración de reservas está pendiente.' },
+  coverage: { title: 'Verificación de cobertura pendiente', description: 'El enlace para verificar tu cobertura dental aún no está disponible.' },
+};
+export function DentalLanding({ offerHref, coverageHref }: { offerHref?: string; coverageHref?: string } = {}) {
+  const [notice, setNotice] = useState<keyof typeof notices | null>(null);
+  const [shown, setShown] = useState<keyof typeof notices>('booking');
+  const open = (kind: keyof typeof notices) => { setShown(kind); setNotice(kind); };
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => setHydrated(true), []);
-  const onBook = () => setBookingOpen(true);
+  const onBook = () => open('booking');
   return <div data-testid={hydrated ? 'landing-ready' : 'landing-loading'}>
     <Header onBook={onBook} />
     <main id="inicio"><Container className="hero-container"><section className="hero-grid" aria-labelledby="hero-heading">
@@ -73,7 +80,8 @@ export function DentalLanding({ offerHref }: { offerHref?: string } = {}) {
       <DentalPackageSection bookingHref={offerHref} onBook={onBook} />
       <DentalPreventionSection bookingHref={offerHref} onBook={onBook} />
       <DentalBenefitsSection bookingHref={offerHref} onBook={onBook} />
+      <DentalCoverageSection coverageHref={coverageHref} onVerify={() => open('coverage')} />
     </main>
-    <Dialog open={bookingOpen} onOpenChange={setBookingOpen}><DialogContent className="booking-dialog"><DialogTitle>Reservas en línea pendientes</DialogTitle><DialogDescription>El enlace para agendar citas aún no está disponible. La integración de reservas está pendiente.</DialogDescription></DialogContent></Dialog>
+    <Dialog open={notice !== null} onOpenChange={isOpen => { if (!isOpen) setNotice(null); }}><DialogContent className="booking-dialog"><DialogTitle>{notices[shown].title}</DialogTitle><DialogDescription>{notices[shown].description}</DialogDescription></DialogContent></Dialog>
   </div>;
 }

@@ -6,4 +6,6 @@
 - [x] Add the $150 package section and the prevention section with the clinic photo.
 - [x] Add and verify the original transparent insurance logos and accessible scrolling strip.
 - [x] Add the six-benefit section below the prevention section.
+- [x] Add the insurance coverage section below the six benefits.
+- [ ] Connect the real coverage-check destination — waiting for the clinic's link.
 - [ ] Connect real booking destination — waiting for the clinic's booking link.
