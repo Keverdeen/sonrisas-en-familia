@@ -54,6 +54,7 @@
   --insurance-width: 220px;
   --insurance-gap: 64px;
   --insurance-padding: 48px;
+  --muted-text: color-mix(in oklch, var(--foreground) 72%, var(--background));
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -530,4 +531,35 @@ html:has(.appointment-modal[open]) { overflow: hidden; }
   .thanks-phone { font-size: 24px; }
   .thanks-home { width: 100%; margin-top: 32px; }
   .thanks-footer { font-size: 14px; }
+}
+
+.appointment-privacy { margin: 16px 0 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--muted-text); }
+.appointment-privacy a { color: var(--primary); text-decoration: none; }
+.appointment-privacy a:focus-visible { outline-offset: 2px; }
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 20px; margin: 0; font-size: 14px; line-height: 1.5; font-weight: 400; }
+.thanks-footer .footer-legal { margin-top: 16px; }
+.footer-legal a { text-decoration: none; transition: color 200ms ease-in-out; }
+.footer-legal a:active { color: var(--primary); }
+.home-footer { padding-bottom: 32px; }
+.privacy-main { flex: 1; width: 100%; max-width: 980px; margin-inline: auto; padding: 80px 40px; }
+.privacy-back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--muted-text); text-decoration: none; transition: color 200ms ease-in-out; }
+.privacy-back:active { color: var(--primary); }
+.privacy-content { margin-top: 24px; font-size: 16px; line-height: 1.65; text-align: left; }
+.privacy-content h1 { margin: 0; font-size: 48px; font-weight: 600; line-height: 1.15; letter-spacing: -.035em; }
+.privacy-content h2 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.privacy-content p, .privacy-content ul { margin: 16px 0 0; }
+.privacy-content ul { padding-left: 24px; list-style: disc; }
+.privacy-content li + li { margin-top: 4px; }
+.privacy-content section { margin-top: 32px; }
+.privacy-clinic { font-weight: 600; }
+.privacy-content .privacy-updated { margin-top: 4px; font-size: 14px; color: var(--muted-text); }
+@media (hover: hover) {
+  .appointment-privacy a:hover, .footer-legal a:hover { text-decoration: underline; }
+  .footer-legal a:hover, .privacy-back:hover { color: var(--primary); }
+}
+@media (max-width: 767px) {
+  .home-footer { padding-bottom: 24px; }
+  .privacy-main { padding: 48px 20px; }
+  .privacy-content h1 { font-size: 32px; }
+  .privacy-content h2 { font-size: 22px; }
 }

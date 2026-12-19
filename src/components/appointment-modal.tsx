@@ -61,7 +61,10 @@ export function useAppointmentModal() {
   const modal = <dialog ref={dialog} className="appointment-modal" aria-labelledby="appointment-title">
     <h2 id="appointment-title" className="sr-only">Solicita una cita</h2>
     <button type="button" className="appointment-close" aria-label="Cerrar" onClick={() => dialog.current?.close()}><X size={22} strokeWidth={1.75} aria-hidden="true" /></button>
-    <div ref={body} className="appointment-body" />
+    <div className="appointment-body">
+      <div ref={body} />
+      <p className="appointment-privacy">Consulta nuestra <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>.</p>
+    </div>
   </dialog>;
   return { open, modal };
 }

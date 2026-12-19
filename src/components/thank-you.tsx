@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { Check } from 'lucide-react';
 import { Card, Container, Heading } from '@/components/dental-design';
+import { SiteFooter } from '@/components/site-footer';
 import { clinicLogo } from '@/assets/images';
 
 /** Destination after GoHighLevel confirms a submitted request. It acknowledges the request only; the clinic still confirms the time. */
@@ -21,9 +22,6 @@ export function ThankYouPage() {
       </Card>
       <Link className="button-primary thanks-home" to="/">Volver al inicio</Link>
     </Container></main>
-    <footer className="thanks-footer"><Container>
-      <p className="thanks-footer-name">Kidz &amp; Family Dental Center</p>
-      <p>Kensington, Maryland</p>
-    </Container></footer>
+    <SiteFooter />
   </div>;
 }
