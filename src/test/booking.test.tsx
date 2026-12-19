@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { DentalLanding } from '@/components/dental-landing';
 afterEach(cleanup);
 describe('Pending booking action', () => {
-  it.each(['Agenda la cita', 'Agenda la cita de tu hijo', 'Agenda el chequeo dental de tu hijo', 'Agenda una cita para tu hijo'])('%s shows the shared pending notice instead of claiming an appointment', (label) => {
+  it.each(['Agenda la cita', 'Agenda la cita de tu hijo', 'Agenda el chequeo dental de tu hijo', 'Agenda una cita para tu hijo', 'Agenda una cita hoy'])('%s shows the shared pending notice instead of claiming an appointment', (label) => {
     render(<DentalLanding />);
     fireEvent.click(screen.getByRole('button', { name: label }));
     expect(screen.getByRole('dialog')).toHaveTextContent('Reservas en línea pendientes');
@@ -36,6 +36,7 @@ describe('Pending booking action', () => {
     for (const link of links) expect(link).toHaveAttribute('href', 'https://booking.example.test/chequeo');
     expect(screen.getByRole('link', { name: 'Agenda el chequeo dental de tu hijo' })).toHaveAttribute('href', 'https://booking.example.test/chequeo');
     expect(screen.getByRole('link', { name: 'Agenda una cita para tu hijo' })).toHaveAttribute('href', 'https://booking.example.test/chequeo');
+    expect(screen.getByRole('link', { name: 'Agenda una cita hoy' })).toHaveAttribute('href', 'https://booking.example.test/chequeo');
     expect(screen.getByRole('button', { name: 'Verifica tu cobertura dental' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Agenda la cita' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Agenda la cita de tu hijo' })).toBeInTheDocument();

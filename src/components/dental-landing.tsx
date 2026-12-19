@@ -8,6 +8,7 @@ import { DentalBenefitsSection } from '@/components/dental-benefits';
 import { DentalCoverageSection } from '@/components/dental-coverage';
 import { DentalLocationSection } from '@/components/dental-location';
 import { DentalTeamSection } from '@/components/dental-team';
+import { DentalFinalCTASection } from '@/components/dental-final-cta';
 import { InsuranceMarquee } from '@/components/insurance-marquee';
 import logo from '@/assets/clinic-logo.png.asset.json';
 import family from '@/assets/family.webp.asset.json';
@@ -85,6 +86,7 @@ export function DentalLanding({ offerHref, coverageHref }: { offerHref?: string;
       <DentalCoverageSection coverageHref={coverageHref} onVerify={() => open('coverage')} />
       <DentalLocationSection />
       <DentalTeamSection />
+      <DentalFinalCTASection bookingHref={offerHref} onBook={onBook} />
     </main>
     <Dialog open={notice !== null} onOpenChange={isOpen => { if (!isOpen) setNotice(null); }}><DialogContent className="booking-dialog"><DialogTitle>{notices[shown].title}</DialogTitle><DialogDescription>{notices[shown].description}</DialogDescription></DialogContent></Dialog>
   </div>;
