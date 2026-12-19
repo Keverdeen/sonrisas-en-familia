@@ -50,6 +50,10 @@
   --inclusion-gap: 56px;
   --blob-width: 160px;
   --blob-height: 120px;
+  --insurance-height: 48px;
+  --insurance-width: 220px;
+  --insurance-gap: 64px;
+  --insurance-padding: 48px;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: "DM Sans", sans-serif; font-size: 18px; line-height: 1.5; }
@@ -132,6 +136,18 @@ button:not(:disabled) { cursor: pointer; }
 .inclusion-description { margin: 12px 0 0; max-width: 280px; font-size: 18px; line-height: 1.5; }
 .package-closing { margin-top: 48px; max-width: 760px; }
 .package-booking { margin-top: 32px; text-decoration: none; }
+.insurance-marquee { position: relative; width: 100%; padding-block: var(--insurance-padding); }
+.insurance-viewport { overflow: hidden; width: 100%; mask-image: linear-gradient(to right, transparent, black 48px, black calc(100% - 48px), transparent); }
+.insurance-track { display: flex; width: max-content; animation-name: insurance-scroll; animation-timing-function: linear; animation-iteration-count: infinite; animation-play-state: paused; }
+.insurance-group { display: flex; align-items: center; gap: var(--insurance-gap); flex-shrink: 0; list-style: none; margin: 0; padding: 0 var(--insurance-gap) 0 0; }
+.insurance-group li { display: flex; align-items: center; height: var(--insurance-height); flex-shrink: 0; }
+.insurance-group img { display: block; width: auto; height: var(--insurance-height); max-width: var(--insurance-width); object-fit: contain; }
+.insurance-marquee[data-playing="true"] .insurance-track { animation-play-state: running; }
+.insurance-marquee:hover .insurance-track, .insurance-marquee:focus-within .insurance-track { animation-play-state: paused; }
+.insurance-control { position: absolute; right: 16px; bottom: 8px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--background); color: var(--foreground); }
+.insurance-control:hover { background: var(--pastel-blue); }
+.insurance-marquee + .package-section .package-container { padding-top: 32px; }
+@keyframes insurance-scroll { to { transform: translateX(-33.3333333333%); } }
 @media (min-width: 1200px) and (max-width: 1350px) {
   .desktop-navigation { gap: 24px; }
   .offer-content { gap: 20px; }
@@ -189,7 +205,7 @@ button:not(:disabled) { cursor: pointer; }
   .menu-pending { font-size: 14px; margin-block: 20px; }
 }
 @media (max-width: 767px) {
-  :root { --card-padding: 24px; --card-radius: 24px; --photo-radius: 28px; --card-gap: 16px; --section-space: 72px; }
+  :root { --card-padding: 24px; --card-radius: 24px; --photo-radius: 28px; --card-gap: 16px; --section-space: 72px; --insurance-height: 36px; --insurance-width: 170px; --insurance-gap: 40px; --insurance-padding: 32px; }
   body { font-size: 16px; }
   .page-container { padding-inline: 20px; }
   .header-row { height: 88px; gap: 16px; }
@@ -274,5 +290,6 @@ button:not(:disabled) { cursor: pointer; }
   .prevention-booking { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* The logo track stays paused via its control until the visitor explicitly chooses Play. */
+  *:not(.insurance-track), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

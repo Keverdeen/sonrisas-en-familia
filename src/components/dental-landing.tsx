@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { AccentStrokes, Card, Container, Heading, PrimaryButton, Tag } from '@/components/dental-design';
 import { DentalPackageSection } from '@/components/dental-package';
 import { DentalPreventionSection } from '@/components/dental-prevention';
+import { InsuranceMarquee } from '@/components/insurance-marquee';
 import logo from '@/assets/clinic-logo.png.asset.json';
 import family from '@/assets/family.webp.asset.json';
 
@@ -67,6 +68,7 @@ export function DentalLanding({ offerHref }: { offerHref?: string } = {}) {
         <PrimaryButton className="hero-booking" onClick={onBook}>Agenda la cita de tu hijo</PrimaryButton>
       </div><FamilyPhotograph />
     </section><div className="bento-grid"><OfferCard href={offerHref} onBook={onBook} /><CommunitiesCard /></div></Container>
+      <InsuranceMarquee />
       <DentalPackageSection bookingHref={offerHref} onBook={onBook} />
       <DentalPreventionSection bookingHref={offerHref} onBook={onBook} />
     </main>

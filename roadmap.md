@@ -4,4 +4,5 @@
 - [x] Create and check the header, hero, and two Bento cards on desktop and mobile.
 - [x] Check shared pending booking action and mobile menu.
 - [x] Add the $150 package section and the prevention section with the clinic photo.
+- [x] Add and verify the original transparent insurance logos and accessible scrolling strip.
 - [ ] Connect real booking destination — waiting for the clinic's booking link.
