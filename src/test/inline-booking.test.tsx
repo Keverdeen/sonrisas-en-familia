@@ -32,6 +32,16 @@ afterEach(() => {
 });
 
 describe('Inline appointment request form', () => {
+  it('places the inline appointment section between the team section and final CTA', () => {
+    render(<DentalLanding />);
+    const team = screen.getByRole('region', { name: 'Nuestra tercera ubicación, la misma atención de confianza' });
+    const inline = screen.getByRole('region', { name: 'Agenda una cita para tu hijo' });
+    const final = screen.getByRole('region', { name: '¡Aceptamos nuevos pacientes!' });
+    expect(team.nextElementSibling).toBe(inline);
+    expect(inline.nextElementSibling).toBe(final);
+    expect(final.nextElementSibling).toBeNull();
+  });
+
   it('loads lazily with a unique ID and all original provider attributes', () => {
     render(<DentalLanding />);
     expect(document.getElementById(inlineFrameId)).toBeNull();

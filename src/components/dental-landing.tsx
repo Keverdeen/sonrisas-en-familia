@@ -63,8 +63,8 @@ export function DentalLanding() {
       <DentalCoverageSection coverageHref={undefined} onVerify={onBook} />
       <DentalLocationSection />
       <DentalTeamSection />
-      <DentalFinalCTASection bookingHref={undefined} onBook={onBook} />
       <DentalInlineFormSection />
+      <DentalFinalCTASection bookingHref={undefined} onBook={onBook} />
     </main>
     <footer className="home-footer"><Container><FooterLegalRow /></Container></footer>
     {modal}

@@ -483,7 +483,7 @@ button:not(:disabled) { cursor: pointer; }
 @media (max-width: 359px) {
   .final-card { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
-.inline-booking-container { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); align-items: center; gap: 64px; padding-top: calc(var(--section-gap) - 64px); padding-bottom: 64px; }
+.inline-booking-container { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); align-items: center; gap: 64px; padding-top: var(--section-gap); }
 .inline-booking-copy { min-width: 0; }
 .inline-booking-heading-accent { display: block; color: var(--primary); }
 .inline-booking-description { max-width: 420px; margin: 24px 0 0; font-size: 18px; line-height: 1.6; }
@@ -507,7 +507,7 @@ button:not(:disabled) { cursor: pointer; }
   .inline-booking-description { max-width: 580px; }
 }
 @media (max-width: 767px) {
-  .inline-booking-container { padding-top: 48px; padding-bottom: 32px; }
+  .inline-booking-container { padding-top: 80px; }
   .inline-booking-heading { font-size: 32px; }
   .inline-booking-description { font-size: 16px; }
   .inline-booking-phone { font-size: 22px; }
