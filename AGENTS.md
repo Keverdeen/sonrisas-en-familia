@@ -53,3 +53,6 @@ Common findings:
 
 ## Vercel deployment
 - Build and upload Vercel output from a temporary copy, then remove any local `.vercel` directory, because generated deployment bundles are not app source and must not enter preview linting.
+
+## Advertising measurement
+- Load TikTok through the shared per-purpose consent gate; mount consent controls at the root so every page supports withdrawal, and never derive appointment conversions or customer matching from form fields.

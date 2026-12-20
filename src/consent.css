@@ -1,0 +1,15 @@
+.cookie-settings-row { text-align: center; padding: 16px 20px 24px; }
+.cookie-settings-row button, .cookie-secondary { color: var(--primary); background: transparent; border: 0; text-decoration: underline; font-size: 14px; padding: 12px; }
+.cookie-dialog { color: var(--foreground); background: var(--background); border: 0; border-radius: var(--card-radius); padding: 32px; width: min(640px, calc(100% - 40px)); max-height: 90dvh; overflow-y: auto; margin: auto; }
+.cookie-dialog::backdrop { background: color-mix(in oklch, var(--foreground) 50%, transparent); }
+.cookie-dialog h2 { font-size: 28px; font-weight: 600; line-height: 1.2; margin: 0 0 20px; }
+.cookie-dialog p { font-size: 16px; line-height: 1.6; }
+.cookie-dialog .cookie-notice { font-size: 14px; }
+.cookie-dialog a { color: var(--primary); }
+.cookie-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.cookie-actions .button-primary { padding-inline: 16px; font-size: 16px; }
+.cookie-options { display: grid; gap: 16px; font-size: 16px; }
+.cookie-options label { display: flex; gap: 12px; align-items: center; }
+.cookie-options input { accent-color: var(--primary); width: 20px; height: 20px; flex-shrink: 0; }
+.cookie-policy-panel { position: fixed; inset: auto 0 12px; z-index: 50; max-height: 65dvh; }
+@media (max-width: 600px) { .cookie-dialog { padding: 24px; width: calc(100% - 24px); border-radius: 24px; } .cookie-dialog h2 { font-size: 24px; } .cookie-actions { gap: 12px; } }

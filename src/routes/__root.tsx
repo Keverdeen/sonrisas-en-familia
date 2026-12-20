@@ -11,6 +11,9 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import consentCss from "../consent.css?url";
+import consentDefaults from "../lib/consent-defaults.txt?raw";
+import { TrackingConsent } from "../components/tracking-consent";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -89,7 +92,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{ children: consentDefaults }],
     links: [
+      { rel: "stylesheet", href: consentCss },
       {
         rel: "stylesheet",
         href: appCss,
@@ -127,6 +132,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <TrackingConsent />
     </QueryClientProvider>
   );
 }

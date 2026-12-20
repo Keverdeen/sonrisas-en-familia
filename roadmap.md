@@ -18,3 +18,6 @@
 - [x] Add and verify the inline appointment form with independent popup and inline embeds.
 - [x] Swap the inline appointment section and final CTA, and verify spacing and forms across screen sizes.
 - [ ] Set the form's after-submit redirect to /thank-you in GoHighLevel — waiting for the user, once the domain is confirmed.
+
+- [x] Add and verify TikTok page-view pixel with regional consent controls.
+- [ ] Verify pixel receipt in TikTok Events Manager and redeploy to the live Vercel site — requires the owner’s TikTok account and Vercel deployment access.
