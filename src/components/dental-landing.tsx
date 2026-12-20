@@ -15,7 +15,7 @@ import { SiteHeader } from '@/components/site-header';
 import { FooterLegalRow } from '@/components/site-footer';
 import { familyPhoto } from '@/assets/images';
 
-const communities = ['Kensington', 'Rockville', 'North Bethesda', 'Aspen Hill', 'Rockville Pike', 'Takoma Park', 'Garrett Park', 'College Park', 'Laurel'];
+const communities = ['Kensington', 'Rockville', 'North Bethesda', 'Aspen Hill', 'Wheaton', 'Takoma Park', 'Garrett Park', 'Glenmont', 'Silver Spring'];
 
 function FamilyPhotograph() {
   return <div className="family-photo">
