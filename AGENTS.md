@@ -50,3 +50,6 @@ Common findings:
 - Keep reusable visual primitives in `src/components/dental-design.tsx` and clinic presentation in `src/components/dental-landing.tsx`; share one booking action to prevent inconsistent CTA behavior.
 - Define the clinic palette, typography, and spacing as semantic CSS tokens in `src/styles.css`; keep clinic photos and logos as pre-compressed WebP files in `src/assets`, exported with their width variants from `src/assets/images.ts` and rendered with `srcSet`/`sizes`, because the owner requires optimized media stored in the repository.
 - Appointment requests share the clinic's GoHighLevel embed helpers in `src/components/appointment-modal.tsx`: the popup and inline section use unique iframe IDs with the provider's exact attributes, frames stay in place once mounted, and one provider script handles both instances. The popup mounts on first open; the inline form mounts near the viewport without the native lazy flag, which interferes with the provider's automatic resizing.
+
+## Vercel deployment
+- Build and upload Vercel output from a temporary copy, then remove any local `.vercel` directory, because generated deployment bundles are not app source and must not enter preview linting.
