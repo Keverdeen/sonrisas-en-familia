@@ -55,4 +55,4 @@ Common findings:
 - Build and upload Vercel output from a temporary copy, then remove any local `.vercel` directory, because generated deployment bundles are not app source and must not enter preview linting.
 
 ## Advertising measurement
-- Load TikTok through the shared per-purpose consent gate; mount consent controls at the root so every page supports withdrawal, and never derive appointment conversions or customer matching from form fields.
+- Load TikTok through the shared per-purpose consent gate; mount consent controls at the root so every page supports withdrawal, and never derive appointment conversions or customer matching from form fields. Server copies of events go through `src/lib/tiktok-events.server.ts`, which reuses the browser event's ID for deduplication, strips query strings and refuses privacy-signal requests; its access token is read from the host's environment, because the live site runs outside Lovable.

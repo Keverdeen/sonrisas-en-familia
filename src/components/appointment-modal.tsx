@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { noteAppointmentFormShown } from '@/lib/appointment-session';
 
 const FORM_ID = 'zG2DlgdZbUCsXCbOMMvm';
 const FORM_SCRIPT = 'https://link.msgsndr.com/js/form_embed.js';
@@ -27,6 +28,7 @@ const FORM_ATTRIBUTES: Record<string, string> = {
  * its event listeners are loaded only once. The script initializes frames present on load and listens for later ones.
  */
 export function mountAppointmentForm(host: HTMLElement, frameId: string) {
+  noteAppointmentFormShown();
   if (host.querySelector('iframe')) return;
   const frame = document.createElement('iframe');
   for (const [name, value] of Object.entries(FORM_ATTRIBUTES)) frame.setAttribute(name, value);

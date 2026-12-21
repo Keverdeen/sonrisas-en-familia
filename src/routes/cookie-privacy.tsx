@@ -13,11 +13,11 @@ export const Route = createFileRoute('/cookie-privacy')({
 });
 
 function CookiePrivacyPage() {
-  return <LegalPage title="Advertising Measurement Notice" updated="December 20, 2026">
+  return <LegalPage title="Advertising Measurement Notice" updated="December 21, 2026">
     <p>This supplementary notice describes the website’s advertising measurement and cookie choices. It does not replace the clinic’s <a href="/privacy-policy">Privacy Policy</a>.</p>
     <LegalSection id="cookie-data" heading="TikTok advertising measurement">
-      <p>When advertising measurement is permitted, this website loads TikTok Pixel to report page visits. TikTok receives browsing and technical data, including page and referral URLs, IP address, browser and device information, and cookie identifiers. This supports advertising performance measurement and may support attribution, advertising optimization, and audiences in TikTok.</p>
-      <p>This installation does not send appointment form values, patient records, or appointment-completion events, and does not implement customer matching. Do not include confidential information in page URLs.</p>
+      <p>When advertising measurement is permitted, this website loads TikTok Pixel to report page visits and, after an appointment request form is submitted, that a request was completed. The website’s server sends TikTok a copy of the same events so that permitted events the browser fails to deliver are still received; it never sends events for visitors who have refused. TikTok receives browsing and technical data, including page and referral URLs, IP address, browser and device information, and cookie identifiers. This supports advertising performance measurement and may support attribution, advertising optimization, and audiences in TikTok.</p>
+      <p>This installation does not send appointment form values, names, phone numbers, email addresses, or patient records, and does not implement customer matching. A completed request is reported only as an event, without its contents. Do not include confidential information in page URLs.</p>
     </LegalSection>
     <LegalSection id="cookie-choice" heading="Your choices">
       <p>Visitors in consent-required regions, or where their region cannot be confirmed, are asked before TikTok Pixel loads. Elsewhere, advertising measurement is enabled unless a refusal or browser Global Privacy Control signal applies. You can accept, reject, or change each optional purpose using “Configuración de cookies” at the bottom of any page. Analytics and advertising choices are separate.</p>

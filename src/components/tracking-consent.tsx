@@ -59,7 +59,7 @@ export function TrackingConsent() {
     // Versioned notice and timestamp preserve evidence for each purpose, not just a boolean.
     try {
       localStorage.setItem('clinic-consent-evidence', JSON.stringify({
-        at: new Date().toISOString(), notice: 'clinic-cookie-notice-2026-12-20',
+        at: new Date().toISOString(), notice: 'clinic-cookie-notice-2026-12-21',
         choices, recipient: ['Lovable', 'TikTok'],
       }));
       if (advertisingChoice === 'granted') localStorage.setItem('clinic-advertising-acceptance', localStorage.getItem('clinic-consent-evidence') ?? '');

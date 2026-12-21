@@ -1,4 +1,6 @@
+import { takeAppointmentFormShown } from './appointment-session';
 import { canTrack, readChoice } from './consent';
+import { reportTikTokEvent } from './tiktok-events.functions';
 
 export const TIKTOK_PIXEL_ID = 'DCCR0TRC77UEKIUJAFOG';
 const methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
@@ -45,6 +47,30 @@ function install() {
   document.head.append(script);
 }
 
+function clickId(): string | undefined {
+  try {
+    const fromAd = new URLSearchParams(location.search).get('ttclid');
+    if (fromAd) sessionStorage.setItem('clinic-ttclid', fromAd);
+    return fromAd ?? sessionStorage.getItem('clinic-ttclid') ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Sends one event through the browser and the server with a shared ID, so TikTok counts the pair once. */
+function report(event: 'ViewContent' | 'SubmitForm') {
+  const eventId = crypto.randomUUID();
+  command('track', event, {}, { event_id: eventId });
+  const ttp = document.cookie.match(/(?:^|; )_ttp=([^;]+)/)?.[1];
+  const ttclid = clickId();
+  reportTikTokEvent({ data: {
+    event, eventId, url: location.href,
+    ...(document.referrer ? { referrer: document.referrer } : {}),
+    ...(ttp ? { ttp } : {}),
+    ...(ttclid ? { ttclid } : {}),
+  } }).catch(() => console.info('The server copy of an advertising event could not be sent.'));
+}
+
 export async function syncTikTokPixel(pathname: string) {
   const request = ++latestRequest;
   const allowed = await canTrack('advertising');
@@ -56,8 +82,10 @@ export async function syncTikTokPixel(pathname: string) {
   install();
   command('grantConsent');
   if (lastPage !== pathname) {
-    // Never read form fields or send an appointment conversion from a page visit.
     command('page');
     lastPage = pathname;
+    report('ViewContent');
+    // A completed request is the provider's own redirect after a form shown in this tab; form fields are never read.
+    if (pathname === '/thank-you' && takeAppointmentFormShown()) report('SubmitForm');
   }
 }

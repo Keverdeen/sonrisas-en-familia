@@ -17,7 +17,11 @@
 - [x] Add the Terms and Conditions page and its links in the footer and the appointment window.
 - [x] Add and verify the inline appointment form with independent popup and inline embeds.
 - [x] Swap the inline appointment section and final CTA, and verify spacing and forms across screen sizes.
-- [ ] Set the form's after-submit redirect to /thank-you in GoHighLevel — waiting for the user, once the domain is confirmed.
+
 
 - [x] Add and verify TikTok page-view pixel with regional consent controls.
 - [ ] Verify pixel receipt in TikTok Events Manager and redeploy to the live Vercel site — requires the owner’s TikTok account and Vercel deployment access.
+- [x] Add TikTok server events (visits and completed requests) with the consent checks; live site is https://www.kidzdentalkensington.com.
+- [ ] Add the new TikTok access token as TIKTOK_EVENTS_ACCESS_TOKEN in Vercel and redeploy — waiting for the owner (the token pasted in chat must be revoked).
+- [ ] Set the GoHighLevel after-submit redirect to https://www.kidzdentalkensington.com/thank-you — waiting for the owner; completed requests are not reported until then.
+- [ ] Live site asks every visitor for cookie consent because Vercel lacks the region lookup — offer a fix.
