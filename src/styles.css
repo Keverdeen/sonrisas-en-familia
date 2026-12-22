@@ -119,10 +119,15 @@ button:not(:disabled) { cursor: pointer; }
 .card-blue { background: var(--pastel-blue); }
 .offer-card { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
 .offer-card > .heading-3 { padding-right: 56px; }
-.offer-content { display: flex; align-items: center; gap: 24px; padding-right: 56px; }
+.offer-content { display: flex; align-items: center; gap: 24px; }
 .offer-price { font-size: clamp(88px, 7.78vw, 112px); font-weight: 600; line-height: 1; letter-spacing: -.05em; white-space: nowrap; }
 .offer-details { border-left: 1px solid var(--divider); padding-left: 24px; min-width: 0; }
 .offer-details p { margin: 0; font-size: 18px; line-height: 1.4; }
+/* Services wrap only between items; a separator that would start a line is clipped away. */
+.offer-services { overflow: hidden; }
+.offer-service-list { display: block; margin-left: -.9em; }
+.offer-service { position: relative; display: inline-block; padding-left: .9em; white-space: nowrap; }
+.offer-dot { position: absolute; left: 0; width: .9em; text-align: center; white-space: pre; }
 .offer-details .offer-title { font-size: 24px; font-weight: 600; letter-spacing: -.025em; margin-bottom: 8px; }
 .offer-arrow { position: absolute; top: var(--card-padding); right: var(--card-padding); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--foreground); border-radius: 50%; background: transparent; color: var(--foreground); box-shadow: none; text-decoration: none; transition: background-color 200ms ease-in-out, color 200ms ease-in-out; }
 .offer-arrow svg { transition: transform 200ms ease-in-out; }
@@ -155,7 +160,7 @@ button:not(:disabled) { cursor: pointer; }
 .blob-blue { background: var(--pastel-blue); border-radius: 54% 46% 49% 51% / 58% 52% 48% 42%; }
 .blob-yellow { background: var(--pastel-yellow); border-radius: 47% 53% 52% 48% / 50% 58% 42% 50%; }
 .blob-lavender { background: var(--pastel-lavender); border-radius: 51% 49% 45% 55% / 46% 54% 46% 54%; }
-.inclusion-title { margin: 24px 0 0; font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.inclusion-title { margin: 24px 0 0; text-wrap: balance; font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
 .inclusion-description { margin: 12px 0 0; max-width: 280px; font-size: 18px; line-height: 1.6; }
 .package-closing { margin-top: 48px; max-width: 760px; }
 .package-booking { margin-top: 32px; text-decoration: none; }

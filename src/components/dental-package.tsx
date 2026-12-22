@@ -9,9 +9,9 @@ function ToothIcon() {
   </svg>;
 }
 const inclusions: { tone: 'blue' | 'yellow' | 'lavender'; icon: ReactNode; title: string; description: string }[] = [
-  { tone: 'blue', icon: <Calendar className="inclusion-icon" size={56} strokeWidth={iconStroke} aria-hidden="true" />, title: 'Examen dental', description: 'para revisar los dientes de tu hijo y detectar posibles caries.' },
-  { tone: 'yellow', icon: <ToothIcon />, title: 'Radiografías', description: 'para identificar problemas que no se ven a simple vista.' },
-  { tone: 'lavender', icon: <ShieldCheck className="inclusion-icon" size={56} strokeWidth={iconStroke} aria-hidden="true" />, title: 'Aplicación de flúor', description: 'para fortalecer los dientes y ayudar a prevenir las caries.' },
+  { tone: 'blue', icon: <Calendar className="inclusion-icon" size={56} strokeWidth={iconStroke} aria-hidden="true" />, title: 'Examen dental y radiografías', description: 'Para revisar los dientes de tu hijo y detectar posibles caries y otros problemas dentales.' },
+  { tone: 'yellow', icon: <ToothIcon />, title: 'Limpieza dental', description: 'Para niños de 1 a 13 años.' },
+  { tone: 'lavender', icon: <ShieldCheck className="inclusion-icon" size={56} strokeWidth={iconStroke} aria-hidden="true" />, title: 'Aplicación de flúor', description: 'Para fortalecer los dientes y ayudar a prevenir las caries.' },
 ];
 
 /** The $150 booking CTA: a link once a destination is configured, otherwise the shared pending action. */

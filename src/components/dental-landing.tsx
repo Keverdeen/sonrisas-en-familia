@@ -34,7 +34,7 @@ function OfferArrow({ href, onBook }: { href: string | undefined; onBook: () => 
 function OfferCard({ href, onBook }: { href: string | undefined; onBook: () => void }) {
   return <Card tone="yellow" className="offer-card" aria-labelledby="offer-heading">
     <Heading level={3} id="offer-heading">¿No tienes seguro dental?</Heading>
-    <div className="offer-content"><span className="offer-price">$150</span><div className="offer-details"><p className="offer-title">Chequeo dental</p><p>Examen · Radiografías<br />Aplicación de flúor</p></div></div>
+    <div className="offer-content"><span className="offer-price">$150</span><div className="offer-details"><p className="offer-title">Chequeo dental</p><p className="offer-services"><span className="offer-service-list"><span className="offer-service">Examen</span><span className="offer-service"><span className="offer-dot"> · </span>Radiografías</span><br /><span className="offer-service">Limpieza dental</span><span className="offer-service"><span className="offer-dot"> · </span>Aplicación de flúor</span></span></p></div></div>
     <OfferArrow href={href} onBook={onBook} />
   </Card>;
 }
