@@ -3,7 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { insuranceLogoFiles } from '@/assets/images';
 
 const insuranceLogos = [
-  { name: 'Maryland Medicaid Program', id: 'maryland-medicaid', src: insuranceLogoFiles.marylandMedicaid, width: 440, height: 110 },
+  { name: 'Maryland Healthy Smiles Dental Program', id: 'maryland-healthy-smiles', src: insuranceLogoFiles.marylandHealthySmiles, width: 339, height: 132 },
   { name: 'Aetna', id: 'aetna', src: insuranceLogoFiles.aetna, width: 440, height: 85 },
   { name: 'CareFirst BlueCross BlueShield', id: 'carefirst', src: insuranceLogoFiles.carefirst, width: 440, height: 111 },
   { name: 'Cigna Healthcare', id: 'cigna', src: insuranceLogoFiles.cigna, width: 255, height: 132 },

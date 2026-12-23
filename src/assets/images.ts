@@ -24,7 +24,7 @@ import aetna from './insurance/aetna.webp';
 import carefirst from './insurance/carefirst.webp';
 import cigna from './insurance/cigna.webp';
 import deltaDental from './insurance/delta-dental.webp';
-import marylandMedicaid from './insurance/maryland-medicaid.webp';
+import marylandHealthySmiles from './insurance/maryland-healthy-smiles.webp';
 import metlife from './insurance/metlife.webp';
 import unitedConcordia from './insurance/united-concordia.webp';
 import unitedHealthcare from './insurance/unitedhealthcare.webp';
@@ -43,4 +43,4 @@ export const girlVisitPhoto = responsive([[girl480, 480], [girl720, 720], [girl9
 export const locationCollage = responsive([[place480, 480], [place720, 720], [place960, 960], [place1200, 1200]], place1200, 1200, 1200);
 export const clinicLogo = responsive([[logo460, 460], [logo826, 826]], logo826, 826, 240);
 
-export const insuranceLogoFiles = { aetna, carefirst, cigna, deltaDental, marylandMedicaid, metlife, unitedConcordia, unitedHealthcare };
+export const insuranceLogoFiles = { aetna, carefirst, cigna, deltaDental, marylandHealthySmiles, metlife, unitedConcordia, unitedHealthcare };
