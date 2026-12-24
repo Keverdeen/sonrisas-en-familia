@@ -22,18 +22,11 @@ function region(country: string) {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(`h=${location.hostname}\nloc=${country}\n`)));
 }
 
-describe('Regional advertising consent', () => {
-  it('blocks TikTok in consent regions until advertising is explicitly granted', async () => {
+describe('Advertising measurement without a consent banner', () => {
+  it('loads TikTok with no consent answer and still honors an explicit refusal', async () => {
     region('GB');
     const consent = await import('@/lib/consent');
     const pixel = await import('@/lib/tiktok-pixel');
-    expect(await consent.needsAnswer(['analytics', 'advertising'])).toBe(true);
-    await pixel.syncTikTokPixel('/');
-    expect(document.getElementById('clinic-tiktok-pixel')).toBeNull();
-    consent.saveChoices({ analytics: 'granted', advertising: 'denied' });
-    await pixel.syncTikTokPixel('/');
-    expect(document.getElementById('clinic-tiktok-pixel')).toBeNull();
-    consent.saveChoices({ advertising: 'granted' });
     await pixel.syncTikTokPixel('/');
     await pixel.syncTikTokPixel('/');
     expect(document.querySelectorAll('#clinic-tiktok-pixel')).toHaveLength(1);

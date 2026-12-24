@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -13,7 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import consentCss from "../consent.css?url";
 import consentDefaults from "../lib/consent-defaults.txt?raw";
-import { TrackingConsent } from "../components/tracking-consent";
+import { syncTikTokPixel } from "../lib/tiktok-pixel";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -127,12 +128,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { pathname } = useLocation();
+
+  // The consent banner is not shown, so the pixel syncs on every navigation instead of on a consent answer.
+  useEffect(() => {
+    syncTikTokPixel(pathname).catch(console.error);
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      <TrackingConsent />
     </QueryClientProvider>
   );
 }

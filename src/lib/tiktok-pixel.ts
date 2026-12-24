@@ -1,12 +1,11 @@
 import { takeAppointmentFormShown } from './appointment-session';
-import { canTrack, readChoice } from './consent';
+import { readChoice } from './consent';
 import { reportTikTokEvent } from './tiktok-events.functions';
 
 export const TIKTOK_PIXEL_ID = 'DCCR0TRC77UEKIUJAFOG';
 const methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
 let installed = false;
 let lastPage: string | undefined;
-let latestRequest = 0;
 
 function command(method: string, ...args: unknown[]) {
   // Use the provider's queue before its SDK arrives and its method afterwards.
@@ -72,10 +71,8 @@ function report(event: 'ViewContent' | 'SubmitForm') {
 }
 
 export async function syncTikTokPixel(pathname: string) {
-  const request = ++latestRequest;
-  const allowed = await canTrack('advertising');
-  if (request !== latestRequest) return;
-  if (!allowed || readChoice('advertising') === 'denied') {
+  // No banner is shown, so only an explicit refusal or the browser's privacy signal holds the pixel back.
+  if (readChoice('advertising') === 'denied') {
     command('revokeConsent');
     return;
   }
