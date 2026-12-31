@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, cleanup } from '@testing-library/react';
+import { act, fireEvent, render, screen, cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DentalLanding } from '@/components/dental-landing';
 
@@ -12,7 +12,7 @@ beforeEach(() => {
   HTMLDialogElement.prototype.showModal = showModal;
   HTMLDialogElement.prototype.close = close;
 });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); for (const script of document.querySelectorAll(scriptSelector)) script.remove(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); for (const script of document.querySelectorAll(scriptSelector)) script.remove(); });
 const modal = () => {
   const dialog = document.querySelector('dialog.appointment-modal');
   if (!dialog) throw new Error('missing appointment dialog');
@@ -20,11 +20,26 @@ const modal = () => {
 };
 
 describe('Appointment request form', () => {
-  it('stays closed and loads nothing from the form provider until a visitor asks for it', () => {
+  it('stays closed and lets the initial render complete before preloading', () => {
     render(<DentalLanding />);
     expect(modal()).not.toHaveAttribute('open');
     expect(document.getElementById(formId)).toBeNull();
     expect(document.querySelector(scriptSelector)).toBeNull();
+  });
+  it('preloads without opening or recording a form view, and reuses the frame on click', () => {
+    vi.useFakeTimers();
+    sessionStorage.removeItem('clinic-appointment-form-shown');
+    render(<DentalLanding />);
+    act(() => { vi.advanceTimersByTime(250); });
+    const frame = document.getElementById(formId);
+    expect(frame).toHaveAttribute('src', 'https://api.leadconnectorhq.com/widget/form/zG2DlgdZbUCsXCbOMMvm');
+    expect(modal()).not.toHaveAttribute('open');
+    expect(sessionStorage.getItem('clinic-appointment-form-shown')).toBeNull();
+    fireEvent.click(screen.getByText('Agenda la cita de tu hijo', { selector: 'button' }));
+    expect(modal()).toHaveAttribute('open');
+    expect(document.getElementById(formId)).toBe(frame);
+    expect(document.querySelectorAll(scriptSelector)).toHaveLength(1);
+    expect(sessionStorage.getItem('clinic-appointment-form-shown')).toBe('1');
   });
   it.each(['Agenda la cita', 'Agenda la cita de tu hijo', 'Agenda el chequeo dental de tu hijo', 'Agenda una cita para tu hijo', 'Verifica tu cobertura dental', 'Agenda una cita hoy'])('%s opens the appointment form without leaving the page', (label) => {
     render(<DentalLanding />);

@@ -27,8 +27,8 @@ const FORM_ATTRIBUTES: Record<string, string> = {
  * Places one provider embed exactly as supplied. Each instance has its own frame ID, while the provider script and
  * its event listeners are loaded only once. The script initializes frames present on load and listens for later ones.
  */
-export function mountAppointmentForm(host: HTMLElement, frameId: string) {
-  noteAppointmentFormShown();
+export function mountAppointmentForm(host: HTMLElement, frameId: string, shown = true) {
+  if (shown) noteAppointmentFormShown();
   if (host.querySelector('iframe')) return;
   const frame = document.createElement('iframe');
   for (const [name, value] of Object.entries(FORM_ATTRIBUTES)) frame.setAttribute(name, value);
@@ -50,6 +50,15 @@ export function AppointmentLegalLinks() {
 export function useAppointmentModal() {
   const dialog = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Warm the existing hidden frame after the initial render, not on the first booking click.
+    // Preloading is not a form view; only opening the dialog marks it as shown.
+    const preload = window.setTimeout(() => {
+      if (body.current) mountAppointmentForm(body.current, `inline-${FORM_ID}`, false);
+    }, 250);
+    return () => window.clearTimeout(preload);
+  }, []);
 
   useEffect(() => {
     const element = dialog.current;
