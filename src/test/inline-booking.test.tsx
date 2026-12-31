@@ -32,14 +32,13 @@ afterEach(() => {
 });
 
 describe('Inline appointment request form', () => {
-  it('places the inline appointment section between the team section and final CTA', () => {
+  it('places the inline appointment section immediately after insurance logos and before the package', () => {
     render(<DentalLanding />);
-    const team = screen.getByRole('region', { name: 'Nuestra tercera ubicación, la misma atención de confianza' });
+    const insurance = screen.getByRole('region', { name: 'Seguros dentales' });
     const inline = screen.getByRole('region', { name: 'Agenda una cita para tu hijo' });
-    const final = screen.getByRole('region', { name: '¡Aceptamos nuevos pacientes!' });
-    expect(team.nextElementSibling).toBe(inline);
-    expect(inline.nextElementSibling).toBe(final);
-    expect(final.nextElementSibling).toBeNull();
+    const packageSection = screen.getByRole('region', { name: '¿No tienes seguro dental? ¡No hay problema!' });
+    expect(insurance.nextElementSibling).toBe(inline);
+    expect(inline.nextElementSibling).toBe(packageSection);
   });
 
   it('loads lazily with a unique ID and all original provider attributes', () => {

@@ -57,13 +57,13 @@ export function DentalLanding() {
       </div><FamilyPhotograph />
     </section><div className="bento-grid"><OfferCard href={undefined} onBook={onBook} /><CommunitiesCard /></div></Container>
       <InsuranceMarquee />
+      <DentalInlineFormSection />
       <DentalPackageSection bookingHref={undefined} onBook={onBook} />
       <DentalPreventionSection bookingHref={undefined} onBook={onBook} />
       <DentalBenefitsSection bookingHref={undefined} onBook={onBook} />
       <DentalCoverageSection coverageHref={undefined} onVerify={onBook} />
       <DentalLocationSection />
       <DentalTeamSection />
-      <DentalInlineFormSection />
       <DentalFinalCTASection bookingHref={undefined} onBook={onBook} />
     </main>
     <footer className="home-footer"><Container><FooterLegalRow /></Container></footer>
