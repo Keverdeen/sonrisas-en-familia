@@ -16,6 +16,8 @@ import { FooterLegalRow } from '@/components/site-footer';
 import { familyPhoto } from '@/assets/images';
 
 const communities = ['Kensington', 'Rockville', 'North Bethesda', 'Aspen Hill', 'Wheaton', 'Takoma Park', 'Garrett Park', 'Glenmont', 'Silver Spring'];
+const clinicAddress = '2901 University Blvd W, Kensington, MD 20895';
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicAddress)}`;
 
 function FamilyPhotograph() {
   return <div className="family-photo">
@@ -41,7 +43,7 @@ function OfferCard({ href, onBook }: { href: string | undefined; onBook: () => v
 function CommunitiesCard() {
   return <Card tone="lavender" className="communities-card" aria-labelledby="communities-heading">
     <Heading level={3} id="communities-heading">Estamos recibiendo nuevos pacientes de:</Heading>
-    <div className="community-tags">{communities.map(name => <Tag key={name} highlighted={name === 'Kensington'}>{name}</Tag>)}<span className="nearby-communities">Y comunidades cercanas.</span></div>
+    <div className="community-tags">{communities.map(name => <Tag key={name} highlighted={name === 'Kensington'}>{name}</Tag>)}<a className="nearby-communities" href={mapsUrl} target="_blank" rel="noopener noreferrer">{clinicAddress}</a></div>
   </Card>;
 }
 export function DentalLanding() {
